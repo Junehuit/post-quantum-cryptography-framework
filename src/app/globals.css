@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --canvas: #070b14;
+  --canvas-elevated: #0d1220;
+  --canvas-muted: #111827;
+  --line: #1e293b;
+  --foreground: #f1f5f9;
+  --foreground-muted: #94a3b8;
+  --primary: #6366f1;
+  --quantum: #a78bfa;
+}
+
+@layer base {
+  body {
+    font-feature-settings: "liga" 1, "kern" 1;
+    @apply bg-canvas text-foreground antialiased;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply relative min-h-screen;
+  }
+
+  .ambient-bg {
+    @apply pointer-events-none fixed inset-0 -z-10 bg-canvas bg-radial-glow;
+  }
+
+  .ambient-lattice {
+    @apply pointer-events-none fixed inset-0 -z-10 bg-lattice bg-lattice opacity-40;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-canvas-elevated p-6 shadow-card;
+  }
+
+  .card-glow {
+    @apply card transition duration-300 hover:border-primary/30 hover:shadow-glow-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-canvas-muted px-4 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:bg-canvas-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-foreground-muted transition hover:bg-canvas-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-line bg-canvas-input px-3 py-2.5 text-sm text-foreground shadow-sm transition placeholder:text-foreground-faint focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .select {
+    @apply input appearance-none bg-[length:16px] bg-[right_12px_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-foreground-muted;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-foreground-muted transition hover:bg-canvas-muted hover:text-foreground;
+  }
+
+  .sidebar-link-active {
+    @apply sidebar-link border border-primary/20 bg-primary-soft text-foreground shadow-glow-sm;
+  }
+
+  .table-row-hover {
+    @apply border-b border-line-subtle transition hover:bg-canvas-muted/60;
+  }
+
+  .hero-glow {
+    @apply relative overflow-hidden rounded-2xl border border-line bg-canvas-elevated shadow-glow;
+  }
+
+  .mono-block {
+    @apply overflow-auto rounded-lg border border-line bg-canvas p-4 font-mono text-xs leading-relaxed text-code break-all;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .step-indicator {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-bold;
+  }
+
+  .step-active {
+    @apply step-indicator border-primary bg-primary-soft text-primary;
+  }
+
+  .step-done {
+    @apply step-indicator border-success/40 bg-success-soft text-success;
+  }
+
+  .step-pending {
+    @apply step-indicator border-line bg-canvas-muted text-foreground-faint;
+  }
+}
+
+/* Dark scrollbar */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-color: #334155 #0d1220;
+    scrollbar-width: thin;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1220;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
